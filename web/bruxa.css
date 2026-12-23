@@ -1,0 +1,3 @@
+:root { --bg:#080807; --panel:#15120b; --panel-2:#211a0b; --line:#564018; --line-strong:#a77822; --text:#fff2d1; --muted:#c0ad87; --accent:#ffb400; --accent-hi:#ffd35a; }
+body[data-model="bass"],body[data-model="acoustic"] { --accent:#ffb400; --accent-hi:#ffd35a; --accent-ink:#1a1208; }
+.top { background:linear-gradient(180deg,#1d1708,var(--panel)); }

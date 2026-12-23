@@ -1,0 +1,1 @@
+const title = document.querySelector("title"); function fixTitle() { if (title.textContent.startsWith("Aurora RIG — ")) title.textContent = title.textContent.replace("Aurora RIG", "Bruxa do 171 Underground"); } new MutationObserver(fixTitle).observe(title, {childList:true,subtree:true,characterData:true}); fixTitle();
