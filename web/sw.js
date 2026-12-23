@@ -1,11 +1,12 @@
 // Service worker da versão publicada (Android e navegador): abre sem internet com a última cópia baixada.
 // Sempre tenta a rede primeiro, então uma versão nova chega na próxima abertura com internet.
 // O app do Windows, do macOS e do Linux (servido em 127.0.0.1) não registra este arquivo.
-const CACHE = "aurora-rig-v1";
+const CACHE = "bruxa-171-v2";
 // Tudo que o app usa, baixado já na instalação: quem instala e abre sem internet no show encontra o app inteiro
 // (inclusive os módulos que só carregam depois, como o idioma e o relógio do metrônomo). O teste confere a lista.
 const FILES = [
-  "./", "index.html", "app.css", "manifest.webmanifest", "icon.svg", "icon-192.png", "icon-512.png", "icon-maskable-512.png",
+  "./", "index.html", "bootstrap.js", "index-part-01.txt", "index-part-02.txt", "index-part-03.txt", "index-part-04.txt", "index-part-05.txt", "index-part-06.txt", "index-part-07.txt",
+  "app.css", "bruxa.css", "bruxa-brand.js", "manifest.webmanifest", "icon.svg", "icon-192.png", "icon-512.png", "icon-maskable-512.png",
   "app.js", "cablib.js", "capture.js", "delaysync.js", "footctl.js", "i18n.js", "ir.js", "looper.js", "match.js", "metro-timer.js",
   "metronome.js", "midi.js", "pad.js", "presets.js", "protocol.js", "recorder.js", "setlist.js", "share.js", "tuner.js", "update.js",
   "version.js", "i18n/en.js", "i18n/es.js",
