@@ -1,0 +1,81 @@
+n class="lbl" id="stageSlotLbl">O pedal está no preset</span>
+        <div class="seg" id="stageSlot" role="radiogroup" aria-labelledby="stageSlotLbl">
+          <button role="radio" data-slot="A">A</button><button role="radio" data-slot="B">B</button><button role="radio" data-slot="C">C</button>
+        </div>
+        <button class="help" data-help="stage" aria-label="Como funciona o Palco" aria-expanded="false">?</button>
+      </div>
+      <div class="actions">
+        <button class="btn" id="stageFoot" title="Pedaleira MIDI de pé ligada ao computador: cada chave chama uma cena"><i class="dot" aria-hidden="true"></i><span id="stageFootTxt">Pedal MIDI</span></button>
+        <button class="btn" id="stagePrevBtn" title="Trocar a tecla que volta uma cena">Tecla de anterior: <kbd id="stagePrevKey"></kbd></button>
+        <button class="btn" id="stageNextBtn" title="Trocar a tecla que avança uma cena">Tecla de próxima: <kbd id="stageNextKey"></kbd></button>
+        <button class="btn" id="stageSongPrevBtn" title="Trocar a tecla que volta uma música" hidden>Música anterior: <kbd id="stageSongPrevKey"></kbd></button>
+        <button class="btn" id="stageSongNextBtn" title="Trocar a tecla que avança uma música" hidden>Próxima música: <kbd id="stageSongNextKey"></kbd></button>
+        <button class="btn" id="stageEdit" aria-pressed="false">Editar cenas</button>
+        <button class="btn primary-soft" id="stageAdd">Adicionar cena</button>
+      </div>
+    </div>
+    <div class="song-bar" role="group" aria-label="Repertório">
+      <button class="icon-btn" id="songPrev" aria-label="Música anterior">&#8249;</button>
+      <label class="song-pick"><span class="sr-only">Música</span><select id="songSel"></select></label>
+      <button class="icon-btn" id="songNext" aria-label="Próxima música">&#8250;</button>
+      <span class="song-info" id="songInfo"></span>
+      <span class="actions"><button class="btn small" id="songEdit">Editar música</button><button class="btn small primary-soft" id="songNew">Nova música</button></span>
+    </div>
+    <div class="stage-deck" id="stageDeck">
+      <i class="screw tl"></i><i class="screw tr"></i><i class="screw bl"></i><i class="screw br"></i>
+      <div class="stage-head">
+        <span class="stage-brand">AURORA <b>STAGE</b></span>
+        <div class="stage-lcd" id="stageNow" aria-live="polite"></div>
+        <button class="click-sw" id="stageClick" aria-pressed="false" title="Liga e desliga o metrônomo (ajuste na aba Ensaio)">
+          <i class="fsw-led"></i><span class="metal"></span><span class="click-txt"><b>CLICK</b><small id="stageClickBpm">100 BPM</small></span>
+        </button>
+        <button class="click-sw" id="stagePad" aria-pressed="false" title="Liga e desliga o pad no tom escolhido (ajuste na aba Ensaio)">
+          <i class="fsw-led"></i><span class="metal"></span><span class="click-txt"><b>PAD</b><small id="stagePadKey">C</small></span>
+        </button>
+      </div>
+      <div class="stage-row" id="stage"></div>
+    </div>
+    <div class="stage-tools" id="stageTools" hidden></div>
+    <p class="hint stage-foot">Pise (clique) numa chave ou aperte a tecla dela. Só os valores que mudam vão para o pedal (cerca de 0,05 s cada). Nada é gravado: para guardar no pedal, use “Salvar no pedal” no Editor.</p>
+  </section>
+
+  <!-- BIBLIOTECA -->
+  <section class="tab" role="tabpanel" aria-labelledby="tb-library" id="tab-library" hidden>
+    <div class="bar">
+      <input class="search" id="libSearch" type="search" placeholder="Buscar timbre (ex.: blues, metal, slap)" aria-label="Buscar timbre">
+      <div class="actions">
+        <button class="btn" id="libPaste" title="Recebeu um código de timbre por mensagem? Cole aqui">Colar código</button>
+        <button class="btn" id="libExport">Exportar</button>
+        <label class="btn">Importar<input type="file" id="libImport" accept=".json" hidden></label>
+      </div>
+    </div>
+    <div class="chips" id="libTags" role="group" aria-label="Filtrar por estilo"></div>
+    <div id="lib"></div>
+  </section>
+
+  <!-- GABINETES: IR própria nos IR CAB 1–8 -->
+  <section class="tab" role="tabpanel" aria-labelledby="tb-cabs" id="tab-cabs" hidden>
+    <div class="bar">
+      <p class="hint" id="irIntro">Cada knob <b>IR CAB</b> de 1 a 8 toca uma resposta de caixa (IR) guardada no pedal. Aqui você troca qualquer uma por um arquivo <b>.wav</b> seu.
+        Antes de gravar, o app guarda a IR original e dá para voltar a ela.</p>
+      <div class="actions">
+        <button class="btn" id="irRestoreAll" hidden>Restaurar os originais</button>
+        <div class="menu-wrap">
+          <button class="btn" id="irMore" aria-haspopup="menu" aria-expanded="false" aria-controls="irMenu">Backup e fábrica <svg class="chev" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="menu" id="irMenu" role="menu" aria-label="Backup dos gabinetes" hidden>
+            <button role="menuitem" class="mi" id="irExport"><b>Baixar os originais</b><small>Arquivo com as IRs originais guardadas no app (não precisa do pedal)</small></button>
+            <label role="menuitem" class="mi" tabindex="-1"><b>Importar originais</b><small>De um arquivo baixado antes (nunca troca um original já guardado)</small><input type="file" id="irImport" accept=".json" hidden></label>
+            <label role="menuitem" class="mi" tabindex="-1"><b>De fábrica (CubeSuite)…</b><small>Usa os arquivos da pasta bin do CubeSuite oficial e confere com o seu pedal</small><input type="file" id="irFactoryFile" accept=".bin" hidden></label>
+          </div>
+        </div>
+        <button class="btn" id="irCapture" title="Grava a IR do seu amplificador ou caixa com um microfone">Capturar meu gabinete</button>
+        <button class="btn primary-soft" id="irReadAll" title="Lê os 8 gabinetes e guarda os originais no app (não grava nada)">Ler os 8 do pedal</button>
+        <button class="help" data-help="cabs" aria-label="Ajuda: gabinetes">?</button>
+      </div>
+    </div>
+    <p class="warnbox" id="irBlocked" hidden></p>
+    <div class="irgrid" id="irGrid"></div>
+    <section class="cablib" aria-labelledby="cablibTitle">
+      <header class="shelf-head">
+        <div>
+          <h2 id="cablibTitle">Base de gabi
