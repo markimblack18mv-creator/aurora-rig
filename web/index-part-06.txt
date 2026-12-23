@@ -1,0 +1,101 @@
+"radio" data-rec-slot="B" aria-checked="false">Take B</button>
+          </div>
+          <div class="rec-row" id="recPlayRow" hidden>
+            <button class="btn small" id="recPlay" disabled>Ouvir</button>
+            <button class="btn small" id="recAB" disabled title="Troca entre A e B sem parar a reprodução">Trocar A/B</button>
+          </div>
+          <div class="rec-row" id="recTakeRow" hidden>
+            <button class="btn small" id="recLoad" disabled>Usar o timbre do take</button>
+            <button class="btn small" id="recWav" disabled>Baixar WAV</button>
+          </div>
+        </div>
+        <div class="box-foot">
+          <i class="fsw-led" id="recLed"></i>
+          <button class="box-switch" id="recStart" aria-pressed="false" aria-label="Gravador: gravar no take A"><span class="metal"></span></button>
+          <span class="box-strip" id="recState">PRONTO</span>
+        </div>
+      </div>
+
+      <!-- pedal looper: grava alguns compassos presos ao CLICK e repete, com camadas por cima -->
+      <div class="cbox box-loop" id="loopBox">
+        <i class="screw tl"></i><i class="screw tr"></i><i class="screw bl"></i><i class="screw br"></i>
+        <div class="box-brand">AURORA <b>LOOP</b></div>
+        <div class="box-lcd loop-lcd">
+          <div class="rec-top"><b id="loopTime">0 camadas</b><span id="loopMsg" aria-live="polite">pise para gravar no próximo compasso</span></div>
+          <div class="loop-bar" aria-hidden="true"><i id="loopPos"></i><span id="loopBeats"></span></div>
+          <div class="rec-meter" aria-hidden="true"><i id="loopLevel"></i></div>
+        </div>
+        <div class="rec-ctrls">
+          <label>Tamanho <select id="loopBars"></select></label>
+          <div class="rec-row" id="loopRow1" hidden>
+            <button class="btn small" id="loopPlay">Parar</button>
+            <button class="btn small" id="loopUndo">Desfazer camada</button>
+          </div>
+          <div class="rec-row" id="loopRow2" hidden>
+            <button class="btn small ghost danger" id="loopClear">Apagar o loop</button>
+            <button class="btn small" id="loopWav">Baixar WAV</button>
+          </div>
+          <label>Volume <input type="range" id="loopVol" min="0" max="100" value="90"></label>
+        </div>
+        <div class="box-foot">
+          <i class="fsw-led" id="loopLed"></i>
+          <button class="box-switch" id="loopStart" aria-pressed="false" aria-label="Looper: gravar"><span class="metal"></span></button>
+          <span class="box-strip" id="loopState">VAZIO</span>
+        </div>
+      </div>
+
+      <!-- pedal de treino: toca uma música mais lenta sem mudar o tom, repetindo um trecho -->
+      <div class="cbox box-jam" id="jamBox">
+        <i class="screw tl"></i><i class="screw tr"></i><i class="screw bl"></i><i class="screw br"></i>
+        <div class="box-brand">AURORA <b>JAM</b></div>
+        <div class="box-lcd jam-lcd">
+          <div class="jam-top"><span id="jamName">nenhuma música aberta</span><b id="jamSpeedLcd">100%</b></div>
+          <div class="jam-bar" id="jamBarWrap">
+            <i class="jam-loop" id="jamLoopBand" hidden></i>
+            <input type="range" id="jamSeek" min="0" max="1000" value="0" step="1" aria-label="Posição na música" disabled>
+          </div>
+          <div class="jam-times"><span id="jamPos">0:00</span><span id="jamLoopTxt"></span><span id="jamDur">0:00</span></div>
+        </div>
+        <div class="jam-ctrls">
+          <label class="btn small jam-open primary-soft" id="jamOpen">Abrir música…<input type="file" id="jamFile" accept="audio/*" hidden></label>
+          <label>Velocidade <span class="jam-speed"><input type="range" id="jamSpeed" min="50" max="120" step="5" value="100"><output id="jamSpeedOut">100%</output></span></label>
+          <div class="rec-row jam-more" hidden>
+            <button class="btn small" id="jamA" disabled title="Marca o começo do trecho na posição atual">Marcar A</button>
+            <button class="btn small" id="jamB" disabled title="Marca o fim do trecho e começa a repetir">Marcar B</button>
+            <button class="btn small" id="jamClear" disabled>Sem trecho</button>
+          </div>
+          <div class="rec-row jam-more" hidden>
+            <button class="btn small" id="jamBack" disabled aria-label="Voltar 5 segundos">−5 s</button>
+            <label class="jam-vol">Volume <input type="range" id="jamVol" min="0" max="100" value="80"></label>
+          </div>
+          <div class="rec-row jam-more" hidden>
+            <button class="btn small primary-soft" id="jamMatch" title="Ouve o trecho marcado (ou 30 s a partir de onde está) e sugere gabinete, EQ e drive">Quero este som</button>
+          </div>
+        </div>
+        <div class="box-foot">
+          <i class="fsw-led" id="jamLed"></i>
+          <button class="box-switch" id="jamStart" aria-pressed="false" aria-label="Música: tocar" disabled><span class="metal"></span></button>
+          <span class="box-strip" id="jamState">SEM MÚSICA</span>
+        </div>
+      </div>
+      <div class="cbox box-pad" id="padBox">
+        <i class="screw tl"></i><i class="screw tr"></i><i class="screw bl"></i><i class="screw br"></i>
+        <div class="box-brand">AURORA <b>PAD</b></div>
+        <div class="box-lcd pad-lcd">
+          <div class="pad-top"><b id="padKeyLcd">C</b><span id="padInfo">Quente · Aberto (1–5)</span></div>
+        </div>
+        <div class="pad-keys" id="padKeys" role="group" aria-label="Tom do pad: clique para tocar ou trocar"></div>
+        <div class="pad-opts">
+          <label>Som <select id="padSound"></select></label>
+          <label>Acorde <select id="padChord"></select></label>
+          <label>Saída <select id="padOut" title="Pelo pedal, o pad sai no fone ou na mesa junto com a guitarra"><option value="">Computador (padrão)</option></select></label>
+        </div>
+        <div class="pad-knobs">
+          <label>Brilho <input type="range" data-pad="bright" min="0" max="100"></label>
+          <label>Espaço <input type="range" data-pad="space" min="0" max="100"></label>
+          <label>Shimmer <input type="range" data-pad="shimmer" min="0" max="100"></label>
+          <label>Movimento <input type="range" data-pad="motion" min="0" max="100"></label>
+          <label>Volume <input type="range" data-pad="volume" min="0" max="100"></label>
+        </div>
+        <div class="box-foot">
+   
