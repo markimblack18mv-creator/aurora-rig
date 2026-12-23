@@ -1,0 +1,104 @@
+ria-label="Preset C"><i class="metal" aria-hidden="true"></i><b>C</b><small></small></button>
+        </div>
+      </div>
+    </div>
+    <p class="unitnote" id="unitNote" role="status" hidden></p>
+    <p class="hint center">Clique no footswitch para escolher o preset (ou teclas <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd>) e na luz acima dele para ligar/desligar o bloco (segure para trocar só enquanto segura).
+      Knobs: arraste (com <kbd>Shift</kbd> fica mais fino e mostra o passo exato), use a roda do mouse ou clique no valor para digitar.
+      <span id="knobResetHint"><kbd>Alt</kbd>+clique ou <kbd>Delete</kbd> volta o knob ao padrão.</span></p>
+
+    <div class="details">
+      <article class="panel" id="ampPanel" style="--c: var(--amp)">
+        <header><h2>Modelo do amp</h2><span class="hint">mesmo que o knob TYPE</span></header>
+        <div class="amps" id="amps" role="radiogroup" aria-label="Modelo de pré-amplificador"></div>
+      </article>
+      <article class="panel" style="--c: var(--cab)">
+        <header><h2>Gabinete (IR)</h2><span class="hint">mesmo que o knob IR CAB</span></header>
+        <div class="cabs" id="cabs" role="radiogroup" aria-label="Gabinete (IR)"></div>
+      </article>
+    </div>
+    <details class="guide">
+      <summary>Usar o pedal sem o computador</summary>
+      <div class="guide-grid">
+        <section><h3>Modos</h3><ul>
+          <li><b>PRESET</b> (ao ligar): A, B e C escolhem o preset; os knobs não editam. O VOLUME é o volume final. As três luzes apagadas = bypass.</li>
+          <li><b>LIVE</b>: toque <kbd>B</kbd>+<kbd>C</kbd>. Os knobs valem na hora; A, B e C ligam e desligam os blocos. O volume final fica em 80% e o VOLUME ajusta o nível do timbre.</li>
+          <li><b>EDIT</b>: toque <kbd>A</kbd>+<kbd>B</kbd>. Edita os 3 presets; luz do knob piscando = o valor guardado é outro, até você girar.</li>
+        </ul></section>
+        <section><h3>Atalhos</h3><ul>
+          <li>Segure <kbd>A</kbd>, <kbd>B</kbd> ou <kbd>C</kbd> por 2 s (em LIVE ou EDIT): salva no preset.</li>
+          <li>Segure <kbd>B</kbd>+<kbd>C</kbd> por 2 s: afinador (os 6 knobs da esquerda são as cordas).</li>
+          <li>Segure <kbd>A</kbd>+<kbd>B</kbd> por 2 s: liga ou desliga o Bluetooth (azul fixo = conectado).</li>
+        </ul></section>
+        <section><h3>Cuidados</h3><ul>
+          <li>Ao sair do EDIT, o VOLUME vira volume final de novo: volte o knob onde estava antes.</li>
+          <li>MOD no meio desliga o MOD; MIX e REVERB no mínimo desligam o eco e o reverb.</li>
+          <li>O que o app manda ao vivo some ao desligar o pedal: use “Salvar no pedal” para guardar.</li>
+          <li>Firmware: CUVAVE e M-VAVE usam programas de atualização diferentes, e firmware de outra versão pode travar o pedal. O Aurora RIG não mexe em firmware.</li>
+          <li>Bateria: cerca de 6 h; carga completa em 2 h com fonte 5 V/2 A.</li>
+        </ul></section>
+      </div>
+      <p class="hint">Do manual da versão Guitarra (2024). Baixo e Violão podem ter diferenças.</p>
+    </details>
+  </section>
+
+  <!-- PEDALEIRA: cada bloco da CUBE Baby como um pedal, na ordem fixa do aparelho -->
+  <section class="tab" role="tabpanel" aria-labelledby="tb-board" id="tab-board" hidden>
+    <div class="bar">
+      <div class="seg picks" id="picks" role="radiogroup" aria-label="Preset">
+        <button role="radio" data-pick="A">Preset A</button>
+        <button role="radio" data-pick="B">Preset B</button>
+        <button role="radio" data-pick="C">Preset C</button>
+      </div>
+      <span class="hint" id="boardAmp"></span>
+      <div class="actions">
+        <span class="dirty" id="dirty2" hidden>alterações não salvas</span>
+        <button class="btn" id="btnSave2">Salvar no pedal</button>
+      </div>
+    </div>
+
+    <div class="board" id="board"></div>
+    <p class="hint center">Pise no footswitch (clique) para ligar ou desligar o bloco; segure para o efeito valer só enquanto segura. A ordem é a do próprio pedal: o hardware da CUBE Baby não deixa trocar.</p>
+
+    <!-- Pedaleira virtual: um pedal por função, na ordem do sinal; o conjunto vira o preset -->
+    <section class="deck" aria-labelledby="deckTitle">
+      <header class="shelf-head">
+        <div>
+          <h2 id="deckTitle">Monte sua pedaleira</h2>
+          <p class="hint">Arraste um pedal da prateleira para a tábua, ou toque num espaço vazio para escolher. A pedaleira inteira vira o <b id="deckSlot">Preset A</b>, ao vivo no pedal.</p>
+        </div>
+        <div class="deck-tools">
+          <span class="deck-state" id="deckState" role="status"></span>
+          <button class="btn small ghost" id="deckReapply" hidden>Aplicar de novo</button>
+          <button class="btn small ghost" id="deckClear">Esvaziar</button>
+          <button class="help" data-help="order" aria-label="Ajuda: a ordem dos pedais">?</button>
+        </div>
+      </header>
+      <div class="deckboard" id="deckBoard"></div>
+    </section>
+
+    <!-- Clássicos: ajustes prontos que aproximam a CUBE de pedais famosos -->
+    <section class="shelf" aria-labelledby="shelfTitle">
+      <header class="shelf-head">
+        <div>
+          <h2 id="shelfTitle">Pedais clássicos</h2>
+          <p class="hint">Pise num pedal para levar o <b id="shelfSlot">Preset A</b> perto do som dele, ou arraste para a pedaleira acima para combinar. É uma aproximação feita com os blocos da CUBE, não o circuito original.</p>
+        </div>
+        <div class="shelf-tools">
+          <button class="cmp" id="btnCompare" aria-pressed="true" hidden aria-label="Comparar antes e depois, ao vivo no pedal">
+            <span class="cmp-l">Comparar</span><span class="cmp-a">Antes</span><span class="cmp-b on">Depois</span>
+          </button>
+          <input class="search shelf-search" id="shelfSearch" type="search" placeholder="Buscar pedal (ex.: Klon, fuzz)" aria-label="Buscar pedal clássico">
+          <div class="seg kinds" id="shelfKinds" role="radiogroup" aria-label="Tipo de pedal"></div>
+        </div>
+      </header>
+      <p class="kind-use" id="shelfUse" hidden></p>
+      <div class="shelf-grid" id="shelf"></div>
+    </section>
+  </section>
+
+  <!-- PALCO: trocar de timbre pela tela ou pelo teclado, sem pisar no pedal -->
+  <section class="tab" role="tabpanel" aria-labelledby="tb-stage" id="tab-stage" hidden>
+    <div class="bar stage-bar">
+      <div class="stage-where">
+        <spa
