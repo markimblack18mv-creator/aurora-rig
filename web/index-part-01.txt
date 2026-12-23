@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- a mesma política do app do computador (main.go); no GitHub Pages só dá para mandar por aqui (sem frame-ancestors) -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Bruxa do 171 Underground — CUBE Baby</title>
+<link rel="icon" href="icon.svg">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#080807">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="bruxa.css">
+<script src="bruxa-brand.js" defer></script>
+<style>
+  /* tela de abertura: estilo próprio aqui, para aparecer antes do app.css e do app.js */
+  #splash { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; background: radial-gradient(120% 90% at 50% 30%, #211600 0%, #080807 60%); color: #f4efe8;
+    font: 15px/1.4 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; transition: opacity .32s ease, visibility .32s;
+    }
+  #splash.out { opacity: 0; visibility: hidden; }
+  #splash .sp-box { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  #splash img { width: 96px; height: 96px; border-radius: 24px; filter: drop-shadow(0 10px 30px rgb(255 170 60 / .28)); animation: sp-float 2.4s ease-in-out infinite alternate, sp-in .5s cubic-bezier(.2,.8,.2,1) both; }
+  #splash strong { margin-top: 10px; font-size: 26px; font-weight: 700; letter-spacing: .01em; animation: sp-in .5s .08s cubic-bezier(.2,.8,.2,1) both; }
+  #splash span { color: #b3aa9d; font-size: 13px; animation: sp-in .5s .14s cubic-bezier(.2,.8,.2,1) both; }
+  #splash .sp-bar { width: 180px; height: 4px; margin-top: 18px; border-radius: 2px; background: rgb(255 255 255 / .08); overflow: hidden; }
+  #splash .sp-bar i { display: block; width: 40%; height: 100%; border-radius: 2px; background: linear-gradient(90deg, #8b5300, #ffb400, #ffe38a); animation: sp-load 1.1s cubic-bezier(.45,0,.25,1) infinite; }
+  #splash small { color: #8f877c; font-size: 12px; min-height: 16px; }
+  @keyframes sp-in { from { opacity: 0; transform: translateY(8px); } }
+  @keyframes sp-float { to { transform: translateY(-4px); } }
+  @keyframes sp-load { from { transform: translateX(-110%); } to { transform: translateX(260%); } }
+  #splash .sp-fail { display: block; max-width: 34ch; text-align: center; color: #f0a640; opacity: 0; animation: sp-show .3s 10s forwards; }
+  @keyframes sp-show { to { opacity: 1; } } /* se o app não carregar em 10 s, a tela diz o que fazer */
+  @media (prefers-reduced-motion: reduce) { #splash *, #splash { animation-duration: .01s !important; animation-iteration-count: 1 !important; } #splash .sp-fail { animation-delay: 10s !important; } }
+</style>
+</head>
+<body>
+<div id="splash" role="status" aria-live="polite" aria-label="Abrindo Bruxa do 171 Underground">
+  <div class="sp-box">
+    <img src="icon.svg" alt="">
+    <strong>Bruxa do 171 Underground</strong>
+    <span>Editor de timbres da CUBE Baby</span>
+    <div class="sp-bar" aria-hidden="true"><i></i></div>
+    <small id="splashStep">carregando os timbres…</small>
+    <small class="sp-fail">Está demorando mais que o normal. Feche e abra o aplicativo de novo; se continuar, reinstale a versão mais recente.</small>
+  </div>
+</div>
+<header class="top">
+  <div class="brand">
+    <img src="icon.svg" alt="" width="28" height="28">
+    <div><strong>Bruxa do 171 Underground</strong><span id="brandSub">CUBE Baby · baseado no Aurora RIG</span></div>
+  </div>
+  <div class="model-wrap"><div class="seg" id="model" role="radiogroup" aria-label="Modelo do pedal">
+    <button role="radio" data-model="guitar" title="CUBE Baby (guitarra)"><i class="sw" aria-hidden="true"></i>Guitarra</button>
+    <button role="radio" data-model="bass" title="CUBE Baby Bass"><i class="sw" aria-hidden="true"></i>Baixo</button>
+    <button role="radio" data-model="acoustic" title="CUBE Baby AC (violão)"><i class="sw" aria-hidden="true"></i>Violão</button>
+  </div><button class="help" data-help="model" aria-label="Ajuda: qual versão escolher">?</button></div>
+  <div class="conn">
+    <div class="status" id="status" data-state="off" role="status">
+      <span class="dot" id="dot" aria-hidden="true"></span>
+      <span class="st-text"><b id="connText">Pedal desconectado</b><small id="connSub">Ligue no USB: o app conecta sozinho</small></span>
+      <span class="sync" id="sync" aria-live="polite"></span>
+    </div>
+    <button class="btn primary" id="btnConnect">Conectar</button>
+    <button class="btn ghost" id="btnSim" title="Testar a interface sem o pedal">Simular</button>
+    <label class="lang" title="Idioma · Language · Idioma"><span class="sr-only">Idioma</span>
+      <select id="lang" aria-label="Idioma · Language · Idioma"><option value="pt">PT</option><option value="en">EN</option><option value="es">ES</option></select>
+    </label>
+  </div>
+  <!-- só no app do Windows (janela sem barra de título): minimizar e fechar -->
+  <div class="winctl" id="winctl" hidden>
+    <button class="wbtn" id="winMin" aria-label="Minimizar" title="Minimizar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button>
+    <button class="wbtn close" id="winClose" aria-label="Fechar o aplicativo" title="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></button>
+  </div>
+</header>
+
+<nav class="tabs" role="tablist">
+  <button role="tab" id="tb-editor" aria-controls="tab-editor" data-tab="editor" aria-selected="true"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Editor</button>
+  <button role="tab" id="tb-board" aria-controls="tab-board" data-tab="board"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="7" height="14" rx="2"/><rect x="14" y="5" width="7" height="14" rx="2"/><circle cx="6.5" cy="15" r="1.5"/><circle cx="17.5" cy="15" r="1.5"/></svg>Pedaleira</button>
+  <button role="tab" id="tb-stage
